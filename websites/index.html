@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECO Bank | Secure Banking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+    body { background:#f4f6f9; color:#333; line-height: 1.6; }
+
+    /* Navigation */
+    header { 
+      background:#002f6c; 
+      color:white; 
+      padding:15px 30px; 
+      display:flex; 
+      justify-content:space-between; 
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a { color:white; margin:0 15px; text-decoration:none; font-weight: 400; cursor: pointer; }
+    nav a:hover { text-decoration: underline; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=1500&q=80');
+      background-size: cover;
+      background-position: center;
+      color:white; padding:120px 20px; text-align:center;
+    }
+
+    .container { max-width: 1100px; margin: auto; padding:40px 20px; }
+    h2 { margin-bottom:20px; color:#002f6c; text-align: center; }
+
+    /* Grid Layouts */
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:20px;
+    }
+
+    .card {
+      background:white;
+      border-radius:10px;
+      padding:30px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.05);
+      transition:0.3s;
+      text-align:center;
+    }
+    .card:hover { transform:translateY(-5px); }
+
+    /* Forms */
+    .form-box {
+      max-width:400px;
+      margin:50px auto;
+      background:white;
+      padding:30px;
+      border-radius:10px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    }
+    input { width:100%; padding:12px; margin:10px 0; border: 1px solid #ddd; border-radius: 5px; }
+    button {
+      width:100%; padding:12px;
+      background:#002f6c; color:white; border:none;
+      border-radius:5px; cursor:pointer; font-weight: 600;
+      margin-top: 10px;
+    }
+    button:hover { background: #004080; }
+
+    footer { background:#002f6c; color:white; text-align:center; padding:20px; margin-top:50px; }
+
+    .hidden { display:none; }
+    .status-msg { color: #d9534f; font-size: 0.9rem; margin-top: 10px; text-align: center; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2 style="color: white; margin:0; cursor:pointer;" onclick="showSection('home-page')">ECO Bank</h2>
+  <nav id="main-nav">
+    <a onclick="showSection('home-page')">Home</a>
+    <a onclick="showSection('about-page')">About</a>
+    <a onclick="showSection('services-page')">Services</a>
+    <a id="nav-auth" onclick="showSection('login-page')">Login</a>
+    <a id="nav-logout" class="hidden" onclick="logout()">Logout</a>
+  </nav>
+</header>
+
+<div id="home-page" class="section">
+  <section class="hero">
+    <h1>Banking Built For Your Future</h1>
+    <p>Secure. Reliable. Trusted Banking in Kenya.</p>
+    <button style="width:200px; margin-top:20px;" onclick="showSection('signup-page')">Open Account</button>
+  </section>
+  
+  <div class="container">
+    <h2>Why Choose ECO?</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>24/7 Support</h3>
+        <p>Our team is always here to help you with your financial needs.</p>
+      </div>
+      <div class="card">
+        <h3>Mobile First</h3>
+        <p>Manage your money on the go with our world-class mobile app.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="about-page" class="section hidden">
+  <div class="container">
+    <h2>About ECO Bank</h2>
+    <p style="text-align: center; max-width: 700px; margin: 0 auto;">
+      Founded in 2026, ECO Bank has quickly become a leader in digital finance within Kenya. 
+      Our mission is to provide inclusive, transparent, and high-speed banking services to every citizen.
+    </p>
+  </div>
+</div>
+
+<div id="services-page" class="section hidden">
+  <div class="container">
+    <h2>Our Services</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Personal Accounts</h3>
+        <p>Checking and Savings accounts with zero monthly fees.</p>
+      </div>
+      <div class="card">
+        <h3>Business Loans</h3>
+        <p>Fuel your growth with competitive interest rates.</p>
+      </div>
+      <div class="card">
+        <h3>Asset Finance</h3>
+        <p>Get the tools and vehicles you need to succeed today.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="signup-page" class="section hidden">
+  <div class="form-box">
+    <h2>Join ECO Bank</h2>
+    <input type="text" id="newUser" placeholder="Username" />
+    <input type="password" id="newPass" placeholder="Password" />
+    <button onclick="signup()">Create Account</button>
+    <p id="signupMsg" class="status-msg"></p>
+  </div>
+</div>
+
+<div id="login-page" class="section hidden">
+  <div class="form-box">
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Username" />
+    <input type="password" id="loginPass" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <p id="loginMsg" class="status-msg"></p>
+  </div>
+</div>
+
+<div id="dashboard-page" class="section hidden">
+  <div class="container">
+    <h2>Welcome Back, <span id="userDisplay"></span>!</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>💰 Savings</h3>
+        <p>Current Balance: <b>KES 45,000.00</b></p>
+        <button onclick="alert('Feature coming soon')">Add Funds</button>
+      </div>
+      <div class="card">
+        <h3>🏦 Loans</h3>
+        <p>Eligible Limit: <b>KES 150,000.00</b></p>
+        <button onclick="alert('Application sent to manager')">Apply Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 ECO Bank - Empowering Your Financial Journey</p>
+</footer>
+
+<script>
+let users = JSON.parse(localStorage.getItem('users')) || [];
+
+// Function to switch between pages
+function showSection(sectionId) {
+  // Hide all sections
+  const sections = document.querySelectorAll('.section');
+  sections.forEach(s => s.classList.add('hidden'));
+
+  // Show the requested section
+  document.getElementById(sectionId).classList.remove('hidden');
+  
+  // Scroll to top
+  window.scrollTo(0,0);
+}
+
+function signup() {
+  const user = document.getElementById('newUser').value;
+  const pass = document.getElementById('newPass').value;
+
+  if(!user || !pass) {
+    document.getElementById('signupMsg').innerText = 'Please fill all fields';
+    return;
+  }
+
+  const exists = users.find(u => u.username === user);
+  if(exists) {
+    document.getElementById('signupMsg').innerText = 'Username already taken';
+    return;
+  }
+
+  users.push({ username:user, password:pass });
+  localStorage.setItem('users', JSON.stringify(users));
+  document.getElementById('signupMsg').style.color = "green";
+  document.getElementById('signupMsg').innerText = 'Success! You can now login.';
+  setTimeout(() => showSection('login-page'), 1500);
+}
+
+function login() {
+  const user = document.getElementById('loginUser').value;
+  const pass = document.getElementById('loginPass').value;
+  const valid = users.find(u => u.username === user && u.password === pass);
+
+  if(valid) {
+    document.getElementById('userDisplay').innerText = user;
+    
+    // UI Changes
+    document.getElementById('nav-auth').classList.add('hidden');
+    document.getElementById('nav-logout').classList.remove('hidden');
+    
+    showSection('dashboard-page');
+  } else {
+    document.getElementById('loginMsg').innerText = 'Invalid username or password';
+  }
+}
+
+function logout() {
+  document.getElementById('nav-auth').classList.remove('hidden');
+  document.getElementById('nav-logout').classList.add('hidden');
+  showSection('home-page');
+}
+</script>
+
+</body>
+</html>
